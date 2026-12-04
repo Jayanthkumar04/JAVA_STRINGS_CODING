@@ -1,0 +1,44 @@
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+
+class Main {
+    public static void reverse(StringBuilder sb , int i,int j)
+    {
+       while(i<j){
+        char temp = sb.charAt(i);
+        sb.setCharAt(i,sb.charAt(j));
+        sb.setCharAt(j,temp);
+          i++;
+           j--;
+
+       }
+        
+    }
+    public static void main(String[] args) {
+
+
+        String sentence = "This is online compiler";
+
+        StringBuilder str = new StringBuilder(sentence);
+
+        int i=0,j=0;
+
+        while(j<str.length())
+            {
+                if(str.charAt(j) != ' ')
+                    {
+                        j++;
+                    }
+                else{
+                    reverse(str,i,j-1);
+                    i=j+1;
+                    j=i;
+                }
+                
+            }
+
+        reverse(str,i,j-1);
+
+        System.out.println(str);
+    }
+}
